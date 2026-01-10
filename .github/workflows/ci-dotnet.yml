@@ -56,9 +56,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chrome, edge, firefox]
+        browser: [chrome, firefox]
         protocol: [classic, bidi]
         os: [windows]
+        include:
+          - browser: safari
+            os: macos
+            protocol: classic
     with:
       name: Browser Tests - ${{ matrix.browser }} ${{ matrix.protocol }}, ${{ matrix.os }}
       os: ${{ matrix.os }}
